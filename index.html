@@ -287,7 +287,7 @@
             <div class="options-grid" id="toppings"></div>
           </section>
           <section class="option-group">
-            <div class="option-head"><div><h3>2. Les coulis</h3><p>Le premier est offert, le deuxième +0,50 €.</p></div><span class="counter" id="coulis-counter">0 / 2</span></div>
+            <div class="option-head"><div><h3>2. Les coulis</h3><p>1 € par coulis.</p></div><span class="counter" id="coulis-counter">0 / 2</span></div>
             <div class="options-grid" id="coulis"></div>
           </section>
           <section class="option-group">
@@ -470,13 +470,11 @@
           <span class="option-main"><span class="option-emoji">${item.emoji}</span><span><span class="option-name">${safeText(item.name)}</span><span class="option-price">+${euro(item.price)}</span></span></span><span class="option-check">${active ? "✓" : ""}</span></button>`;
       }).join("");
       document.getElementById("coulis-counter").textContent = `${selection.coulis.length} / 2`;
-      document.getElementById("coulis").innerHTML = coulisOptions.map((item, index) => {
+      document.getElementById("coulis").innerHTML = coulisOptions.map(item => {
         const active = selection.coulis.includes(item.id);
         const disabled = !active && selection.coulis.length >= 2;
-        const chosenIndex = selection.coulis.indexOf(item.id);
-        const label = active ? (chosenIndex === 0 ? "Offert" : "+0,50 €") : (selection.coulis.length === 0 ? "Offert" : "+0,50 €");
         return `<button class="option" type="button" aria-pressed="${active}" ${disabled ? "disabled" : ""} onclick="toggleSelection('coulis','${item.id}',2)">
-          <span class="option-main"><span class="option-emoji">${item.emoji}</span><span><span class="option-name">${safeText(item.name)}</span><span class="option-price">${label}</span></span></span><span class="option-check">${active ? "✓" : ""}</span></button>`;
+          <span class="option-main"><span class="option-emoji">${item.emoji}</span><span><span class="option-name">${safeText(item.name)}</span><span class="option-price">+1,00 €</span></span></span><span class="option-check">${active ? "✓" : ""}</span></button>`;
       }).join("");
       const cream = selection.chantilly;
       document.getElementById("extras").innerHTML = `<button class="option" type="button" aria-pressed="${cream}" onclick="selection.chantilly=!selection.chantilly;renderOptions()">
@@ -495,7 +493,7 @@
     function customInfo() {
       const chosenToppings = selection.toppings.map(id => toppings.find(item => item.id === id));
       const chosenCoulis = selection.coulis.map(id => coulisOptions.find(item => item.id === id));
-      const price = 5 + chosenToppings.reduce((sum, item) => sum + item.price, 0) + Math.max(0, chosenCoulis.length - 1) * .5 + (selection.chantilly ? .5 : 0);
+      const price = 5 + chosenToppings.reduce((sum, item) => sum + item.price, 0) + chosenCoulis.length + (selection.chantilly ? .5 : 0);
       const parts = [
         chosenToppings.length ? `Toppings : ${chosenToppings.map(item => item.name).join(", ")}` : "Sans topping",
         chosenCoulis.length ? `Coulis : ${chosenCoulis.map(item => item.name).join(", ")}` : "Sans coulis"
