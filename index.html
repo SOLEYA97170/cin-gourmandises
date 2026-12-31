@@ -272,24 +272,7 @@
 
     <div class="layout" id="menu">
       <section class="catalogue" aria-label="Nos mini pancakes">
-        <div class="tabs" role="tablist" aria-label="Choisir une box">
-          <button class="tab" id="tab-signature" type="button" role="tab" aria-selected="true" aria-controls="panel-signature" onclick="switchTab('signature')">
-            ✨ Nos Box Signature <span class="count">12 recettes</span>
-          </button>
-          <button class="tab" id="tab-custom" type="button" role="tab" aria-selected="false" aria-controls="panel-custom" onclick="switchTab('custom')">
-            🎨 Composer ma Box <span class="count">Sur mesure</span>
-          </button>
-        </div>
-
-        <div id="panel-signature" class="signature-panel" role="tabpanel" aria-labelledby="tab-signature">
-          <div class="section-heading">
-            <div><h2 class="serif">Nos Box Signature</h2><p>10 mini pancakes préparés à la commande.</p></div>
-            <span class="tiny-badge">♡ Faites avec gourmandise</span>
-          </div>
-          <div class="products" id="products"></div>
-        </div>
-
-        <div id="panel-custom" class="custom-panel" role="tabpanel" aria-labelledby="tab-custom">
+         <div id="panel-custom" class="custom-panel active" role="main" aria-label="Composer ma Box">
           <div class="section-heading">
             <div><h2 class="serif">À votre façon</h2><p>Composez votre box idéale, bouchée après bouchée.</p></div>
           </div>
@@ -323,7 +306,7 @@
 
     <section class="benefits" aria-label="Nos engagements">
       <div class="benefit"><span class="benefit-icon">🥞</span><div><strong>Préparés à la commande</strong><span>Tout juste faits, toujours moelleux.</span></div></div>
-      <div class="benefit"><span class="benefit-icon">🍓</span><div><strong>Des recettes généreuses</strong><span>12 box signature ou votre composition.</span></div></div>
+      <div class="benefit"><span class="benefit-icon">🍓</span><div><strong>Des recettes généreuses</strong><span>Votre composition, gourmande et personnalisée.</span></div></div>
       <div class="benefit"><span class="benefit-icon">💬</span><div><strong>Commande toute simple</strong><span>Votre récapitulatif part sur WhatsApp.</span></div></div>
     </section>
   </main>
@@ -394,7 +377,9 @@
       return cart.find(item => item.key === id)?.qty || 0;
     }
     function renderProducts() {
-      document.getElementById("products").innerHTML = signatureBoxes.map(box => {
+      const products = document.getElementById("products");
+      if (!products) return;
+      products.innerHTML = signatureBoxes.map(box => {
         const qty = productQty(box.id);
         return `<article class="product ${qty ? "selected" : ""}">
           <div class="product-top">
@@ -475,13 +460,6 @@
       renderProducts();
       renderCart();
       notify("Votre panier a été vidé");
-    }
-    function switchTab(tab) {
-      const signature = tab === "signature";
-      document.getElementById("tab-signature").setAttribute("aria-selected", String(signature));
-      document.getElementById("tab-custom").setAttribute("aria-selected", String(!signature));
-      document.getElementById("panel-signature").classList.toggle("hidden", !signature);
-      document.getElementById("panel-custom").classList.toggle("active", !signature);
     }
     function renderOptions() {
       document.getElementById("topping-counter").textContent = `${selection.toppings.length} / 3`;
